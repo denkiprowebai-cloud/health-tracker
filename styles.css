@@ -1,0 +1,801 @@
+/* Переменные CSS (дизайн в стиле FatSecret) */
+:root {
+  --green-main: #27a927;
+  --green-dark: #1f8e1f;
+  --yellow-accent: #f5d328;
+  --bg-page: #ededed;
+  --bg-panel: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --text-primary: #222222;
+  --text-secondary: #757575;
+  --border-color: #e4e4e4;
+
+  /* Цвета макроэлементов */
+  --color-carbs: #5bb5d5;
+  --color-fats: #f5c242;
+  --color-proteins: #e87a70;
+
+  /* Цвета приёмов пищи */
+  --meal-breakfast: #f5b82e;
+  --meal-lunch: #2b90d9;
+  --meal-dinner: #f08a65;
+  --meal-snack: #7b4ca0;
+
+  --danger-color: #e53935;
+  --success-color: #27a927;
+  --warning-color: #f5b82e;
+  --radius: 4px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #dcdcdc;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Мобильный каркас приложения */
+.app-shell {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 68px;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Верхняя панель */
+.top-bar {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  font-size: 22px;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+}
+
+.header-action-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.action-icon {
+  font-size: 18px;
+}
+
+/* Зелёный хедер для аналитики */
+.top-bar-green {
+  background-color: var(--green-main);
+  border-bottom: none;
+  color: #ffffff;
+}
+
+.top-bar-green .brand-title,
+.top-bar-green .header-action-btn {
+  color: #ffffff;
+}
+
+.top-bar-green .header-action-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Навигация по датам */
+.date-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-color);
+}
+
+.date-bar-card {
+  margin: 0 12px 4px;
+  border-radius: 3px;
+  border-top: none;
+  color: var(--text-primary);
+}
+
+.date-arrow {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+}
+
+.date-arrow:hover {
+  background-color: var(--bg-subtle);
+  color: var(--green-main);
+}
+
+.date-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Подвкладки аналитики */
+.sub-tabs {
+  display: flex;
+  padding: 0 12px;
+}
+
+.sub-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 12px 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sub-tab.active {
+  color: #ffffff;
+  border-bottom-color: var(--yellow-accent);
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* Основной контент */
+.main-content {
+  flex: 1;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-flush {
+  padding: 0;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+/* Форма добавления */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group select,
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 15px;
+  background-color: #ffffff;
+  color: var(--text-primary);
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  outline: none;
+  border-color: var(--green-main);
+}
+
+.btn-primary {
+  background-color: var(--green-main);
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark);
+}
+
+/* Дневник питания (список записей) */
+.entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meal-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.meal-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.meal-color-dot.breakfast { background-color: var(--meal-breakfast); }
+.meal-color-dot.lunch { background-color: var(--meal-lunch); }
+.meal-color-dot.dinner { background-color: var(--meal-dinner); }
+.meal-color-dot.snack { background-color: var(--meal-snack); }
+
+.meal-kcal-badge {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.meal-entries {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 4px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.entry-item:last-child {
+  border-bottom: none;
+}
+
+.entry-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entry-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  opacity: 0.7;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  background-color: #fdecea;
+}
+
+.empty-message {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  font-style: italic;
+}
+
+/* Аналитика: Сводка калорий + зелёная сетка */
+.calorie-summary-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.calorie-stats-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calorie-stats-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.calorie-stat-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.calorie-stat-line.muted {
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+.calorie-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 8px);
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.grid-cell {
+  width: 8px;
+  height: 8px;
+  background-color: #dcdcdc;
+  border-radius: 1px;
+}
+
+.grid-cell.filled {
+  background-color: var(--green-main);
+}
+
+.grid-cell.over {
+  background-color: var(--danger-color);
+}
+
+/* Аналитика: 7-дневный столбчатый график */
+.weekly-header {
+  margin-bottom: 12px;
+}
+
+.weekly-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.weekly-big-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 2px 0 6px;
+}
+
+.weekly-sub-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.chart-area {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 4px 0;
+  border-bottom: 1px solid var(--border-color);
+  background-image: linear-gradient(to bottom, #eeeeee 1px, transparent 1px);
+  background-size: 100% 37.5px;
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-stack {
+  width: 24px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+  min-height: 2px;
+}
+
+.stack-seg.breakfast { background-color: var(--meal-breakfast); }
+.stack-seg.lunch { background-color: var(--meal-lunch); }
+.stack-seg.dinner { background-color: var(--meal-dinner); }
+.stack-seg.snack { background-color: var(--meal-snack); }
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px 0;
+}
+
+.chart-day-label {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.chart-day-label.today {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Аналитика: Таблица приёмов пищи */
+.breakdown-table-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: #fafafa;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.meal-breakdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.breakdown-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.breakdown-pct {
+  color: var(--text-secondary);
+  min-width: 44px;
+  text-align: right;
+}
+
+.breakdown-kcal {
+  color: var(--green-main);
+  font-weight: 700;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Аналитика: Кольцевая диаграмма макроэлементов */
+.macro-donut-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.macro-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.macro-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.macro-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.macro-dot.carbs { background-color: var(--color-carbs); }
+.macro-dot.fats { background-color: var(--color-fats); }
+.macro-dot.proteins { background-color: var(--color-proteins); }
+
+.donut-chart {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-hole {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--bg-panel);
+}
+
+/* Прогресс-бары КБЖУ */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.metric-label {
+  font-weight: 600;
+  flex: 1;
+}
+
+.metric-value {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: #e6e6e6;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.35s ease;
+}
+
+.progress-fill.green { background-color: var(--success-color); }
+.progress-fill.yellow { background-color: var(--warning-color); }
+.progress-fill.red { background-color: var(--danger-color); }
+
+/* Нижняя навигация */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  z-index: 200;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  gap: 2px;
+  transition: color 0.2s;
+}
+
+.bottom-nav-icon {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.bottom-nav-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bottom-nav-item.active {
+  color: var(--green-main);
+}
+
+/* Модальное окно */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-panel);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: var(--danger-color);
+}
+
+.modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background-color: #333333;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.25s;
+  z-index: 2000;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    box-shadow: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

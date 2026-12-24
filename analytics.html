@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodTracker — Аналитика</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Green Analytics Header -->
+    <header class="top-bar top-bar-green">
+      <div class="top-bar-row">
+        <div class="brand">
+          <span class="brand-icon">🥗</span>
+          <span class="brand-title">FoodTracker</span>
+        </div>
+        <button id="settings-btn" class="header-action-btn" aria-label="Цели и настройки">
+          <span>Цели</span>
+          <span class="action-icon">🎯</span>
+        </button>
+      </div>
+
+      <!-- Date Navigation -->
+      <div class="date-bar date-bar-card">
+        <button id="prev-date" class="date-arrow" aria-label="Предыдущий день">◀</button>
+        <span id="date-display" class="date-label"></span>
+        <button id="next-date" class="date-arrow" aria-label="Следующий день">▶</button>
+      </div>
+
+      <!-- Sub-tabs on green header -->
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-tab="calories" role="tab" aria-selected="true">КАЛОРИИ</button>
+        <button class="sub-tab" data-tab="macros" role="tab" aria-selected="false">МАКРОЭЛЕМЕНТЫ</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Tab 1: Calories & 7-Day Chart & Meal Breakdown -->
+      <div id="tab-calories" class="tab-panel active">
+        <!-- Calorie Summary + Green Grid -->
+        <section class="panel">
+          <div id="calorie-grid-summary" class="calorie-summary-box"></div>
+        </section>
+
+        <!-- 7-Day Stacked Bar Chart -->
+        <section class="panel">
+          <div id="weekly-stats" class="weekly-stats"></div>
+        </section>
+
+        <!-- Meal Breakdown Table -->
+        <section class="panel panel-flush">
+          <div class="breakdown-table-head">
+            <span>Приём пищи</span>
+            <span>Кал (ккал)</span>
+          </div>
+          <div id="meal-breakdown" class="meal-breakdown"></div>
+        </section>
+      </div>
+
+      <!-- Tab 2: Macros Donut & Nutrient Progress -->
+      <div id="tab-macros" class="tab-panel">
+        <!-- Macro Donut Chart -->
+        <section class="panel">
+          <div id="macro-donut-card" class="macro-donut-card"></div>
+        </section>
+
+        <!-- Detailed Daily Summary (КБЖУ) -->
+        <section class="panel">
+          <h2 class="panel-title">Норма за день</h2>
+          <div id="daily-summary" class="summary"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Навигация">
+      <a href="index.html" class="bottom-nav-item">
+        <span class="bottom-nav-icon">🏠</span>
+        <span class="bottom-nav-label">Главная</span>
+      </a>
+      <a href="analytics.html" class="bottom-nav-item active">
+        <span class="bottom-nav-icon">📊</span>
+        <span class="bottom-nav-label">Аналитика</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">🎯 Дневные цели</h2>
+        <button id="close-settings-btn" class="close-btn" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="norm-calories">Калории (ккал)</label>
+          <input type="number" id="norm-calories" min="1000" max="10000">
+        </div>
+        <div class="form-group">
+          <label for="norm-proteins">Белки (г)</label>
+          <input type="number" id="norm-proteins" min="10" max="500">
+        </div>
+        <div class="form-group">
+          <label for="norm-fats">Жиры (г)</label>
+          <input type="number" id="norm-fats" min="10" max="500">
+        </div>
+        <div class="form-group">
+          <label for="norm-carbs">Углеводы (г)</label>
+          <input type="number" id="norm-carbs" min="10" max="1000">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-settings" class="btn-primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
