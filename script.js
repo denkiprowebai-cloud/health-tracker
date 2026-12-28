@@ -158,9 +158,14 @@ const Utils = {
   }
 };
 
-// Модуль Storage (работа с localStorage)
+// Модуль Storage (работа с Backend API + fallback в localStorage)
 const Storage = {
   STORAGE_KEY: 'foodTracker_data_v1',
+  useApi: true,
+  cache: {
+    entriesByDate: {},
+    settings: null
+  },
 
   getDefaultData() {
     return {
@@ -176,10 +181,67 @@ const Storage = {
     };
   },
 
-  init() {
-    const existing = this.load();
-    if (!existing) {
-      this.save(this.getDefaultData());
+  async init(initialDate) {
+    try {
+      const [productsRes, settingsRes] = await Promise.all([
+        fetch('/api/products'),
+        fetch('/api/settings')
+      ]);
+
+      if (!productsRes.ok || !settingsRes.ok) {
+        throw new Error('Backend API unavailable');
+      }
+
+      const products = await productsRes.json();
+      if (Array.isArray(products) && products.length > 0) {
+        PRODUCTS_DATABASE.splice(0, PRODUCTS_DATABASE.length, ...products);
+      }
+
+      this.cache.settings = await settingsRes.json();
+      this.useApi = true;
+      await this.fetchDateRange(Utils.shiftDate(initialDate, -6), initialDate);
+    } catch (_) {
+      this.useApi = false;
+      const existing = this.load();
+      if (!existing) {
+        this.save(this.getDefaultData());
+      }
+    }
+  },
+
+  async fetchDate(date) {
+    if (!this.useApi) return;
+    try {
+      const res = await fetch(`/api/entries?date=${encodeURIComponent(date)}`);
+      if (res.ok) {
+        this.cache.entriesByDate[date] = await res.json();
+      }
+    } catch (error) {
+      console.error('Ошибка загрузки записей:', error);
+    }
+  },
+
+  async fetchDateRange(from, to) {
+    if (!this.useApi) return;
+    try {
+      const res = await fetch(`/api/entries?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
+      if (!res.ok) return;
+      const entries = await res.json();
+
+      // Инициализируем все дни диапазона пустыми массивами
+      let cursor = from;
+      while (cursor <= to) {
+        this.cache.entriesByDate[cursor] = [];
+        cursor = Utils.shiftDate(cursor, 1);
+      }
+      entries.forEach(entry => {
+        if (!this.cache.entriesByDate[entry.date]) {
+          this.cache.entriesByDate[entry.date] = [];
+        }
+        this.cache.entriesByDate[entry.date].push(entry);
+      });
+    } catch (error) {
+      console.error('Ошибка загрузки диапазона записей:', error);
     }
   },
 
@@ -204,20 +266,59 @@ const Storage = {
   },
 
   getEntriesByDate(date) {
+    if (this.useApi) {
+      return this.cache.entriesByDate[date] || [];
+    }
     const data = this.load() || this.getDefaultData();
     return data.entries[date] || [];
   },
 
-  addEntry(entry) {
+  async addEntry(entry) {
+    if (this.useApi) {
+      const res = await fetch('/api/entries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date: entry.date,
+          mealType: entry.mealType,
+          productId: entry.productId,
+          grams: entry.grams
+        })
+      });
+      if (!res.ok) {
+        throw new Error('Ошибка сохранения записи на сервере');
+      }
+      const created = await res.json();
+      if (!this.cache.entriesByDate[created.date]) {
+        this.cache.entriesByDate[created.date] = [];
+      }
+      this.cache.entriesByDate[created.date].push(created);
+      return created;
+    }
+
     const data = this.load() || this.getDefaultData();
     if (!data.entries[entry.date]) {
       data.entries[entry.date] = [];
     }
     data.entries[entry.date].push(entry);
     this.save(data);
+    return entry;
   },
 
-  deleteEntry(date, entryId) {
+  async deleteEntry(date, entryId) {
+    if (this.useApi) {
+      const res = await fetch(`/api/entries/${encodeURIComponent(entryId)}`, {
+        method: 'DELETE'
+      });
+      if (!res.ok) {
+        throw new Error('Ошибка удаления записи на сервере');
+      }
+      if (this.cache.entriesByDate[date]) {
+        this.cache.entriesByDate[date] = this.cache.entriesByDate[date].filter(e => e.id !== entryId);
+      }
+      return;
+    }
+
     const data = this.load() || this.getDefaultData();
     if (data.entries[date]) {
       data.entries[date] = data.entries[date].filter(e => e.id !== entryId);
@@ -226,11 +327,27 @@ const Storage = {
   },
 
   getSettings() {
+    if (this.useApi && this.cache.settings) {
+      return this.cache.settings;
+    }
     const data = this.load() || this.getDefaultData();
     return data.settings;
   },
 
-  updateSettings(settings) {
+  async updateSettings(settings) {
+    if (this.useApi) {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(settings)
+      });
+      if (!res.ok) {
+        throw new Error('Ошибка сохранения настроек на сервере');
+      }
+      this.cache.settings = await res.json();
+      return;
+    }
+
     const data = this.load() || this.getDefaultData();
     data.settings = settings;
     this.save(data);
@@ -629,18 +746,20 @@ const Handlers = {
 
     const prevBtn = document.getElementById('prev-date');
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
+      prevBtn.addEventListener('click', async () => {
         this.currentDate = Utils.shiftDate(this.currentDate, -1);
         Utils.setCurrentDate(this.currentDate);
+        await Storage.fetchDateRange(Utils.shiftDate(this.currentDate, -6), this.currentDate);
         Renderer.renderAll(this.currentDate);
       });
     }
 
     const nextBtn = document.getElementById('next-date');
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
+      nextBtn.addEventListener('click', async () => {
         this.currentDate = Utils.shiftDate(this.currentDate, 1);
         Utils.setCurrentDate(this.currentDate);
+        await Storage.fetchDateRange(Utils.shiftDate(this.currentDate, -6), this.currentDate);
         Renderer.renderAll(this.currentDate);
       });
     }
@@ -692,7 +811,7 @@ const Handlers = {
     }
   },
 
-  handleAddEntry(form) {
+  async handleAddEntry(form) {
     const mealType = form.mealType.value;
     const productId = form.product.value;
     const grams = parseFloat(form.grams.value);
@@ -724,18 +843,25 @@ const Handlers = {
       timestamp: Date.now()
     };
 
-    Storage.addEntry(entry);
-    Renderer.renderAll(this.currentDate);
-    form.reset();
-
-    this.showToast('Продукт добавлен');
+    try {
+      await Storage.addEntry(entry);
+      Renderer.renderAll(this.currentDate);
+      form.reset();
+      this.showToast('Продукт добавлен');
+    } catch (error) {
+      alert(error.message || 'Ошибка при добавлении записи');
+    }
   },
 
-  handleDeleteEntry(date, entryId) {
+  async handleDeleteEntry(date, entryId) {
     if (confirm('Удалить эту запись?')) {
-      Storage.deleteEntry(date, entryId);
-      Renderer.renderAll(date);
-      this.showToast('Запись удалена');
+      try {
+        await Storage.deleteEntry(date, entryId);
+        Renderer.renderAll(date);
+        this.showToast('Запись удалена');
+      } catch (error) {
+        alert(error.message || 'Ошибка при удалении записи');
+      }
     }
   },
 
@@ -755,7 +881,7 @@ const Handlers = {
     document.getElementById('settings-modal').style.display = 'none';
   },
 
-  handleSaveSettings() {
+  async handleSaveSettings() {
     const calories = parseInt(document.getElementById('norm-calories').value, 10);
     const proteins = parseInt(document.getElementById('norm-proteins').value, 10);
     const fats = parseInt(document.getElementById('norm-fats').value, 10);
@@ -770,10 +896,14 @@ const Handlers = {
       dailyNorm: { calories, proteins, fats, carbs }
     };
 
-    Storage.updateSettings(settings);
-    this.closeSettingsModal();
-    Renderer.renderAll(this.currentDate);
-    this.showToast('Настройки сохранены');
+    try {
+      await Storage.updateSettings(settings);
+      this.closeSettingsModal();
+      Renderer.renderAll(this.currentDate);
+      this.showToast('Настройки сохранены');
+    } catch (error) {
+      alert(error.message || 'Ошибка при сохранении настроек');
+    }
   },
 
   showToast(message) {
@@ -806,8 +936,8 @@ const App = {
 };
 
 // Точка входа
-document.addEventListener('DOMContentLoaded', () => {
-  Storage.init();
+document.addEventListener('DOMContentLoaded', async () => {
+  await Storage.init(Handlers.currentDate);
   Renderer.renderProductOptions();
   Handlers.init();
   Renderer.renderAll(Handlers.currentDate);

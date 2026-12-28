@@ -1,0 +1,14 @@
+{
+  "name": "foodtracker-backend",
+  "version": "1.0.0",
+  "description": "FoodTracker backend with Node.js, Express and Turso (libSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.0"
+  }
+}

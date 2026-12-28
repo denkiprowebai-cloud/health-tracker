@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  calories REAL NOT NULL,
+  proteins REAL NOT NULL,
+  fats REAL NOT NULL,
+  carbs REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS entries (
+  id TEXT PRIMARY KEY,
+  date TEXT NOT NULL,
+  meal_type TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  product_name TEXT NOT NULL,
+  grams REAL NOT NULL,
+  calories INTEGER NOT NULL,
+  proteins REAL NOT NULL,
+  fats REAL NOT NULL,
+  carbs REAL NOT NULL,
+  timestamp INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_entries_date ON entries(date);
+
+CREATE TABLE IF NOT EXISTS settings (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  calories INTEGER NOT NULL DEFAULT 2000,
+  proteins INTEGER NOT NULL DEFAULT 90,
+  fats INTEGER NOT NULL DEFAULT 70,
+  carbs INTEGER NOT NULL DEFAULT 250
+);
